@@ -9,24 +9,21 @@
 
 ## Assemble
 
-Copy `assets/report-template.html` to `.demo/<slug>/index.html` and fill it in. Keep the
-four sections in order and don't add others except a short "How this was tested" footer
-and, under the AC table, a "Noticed outside the criteria" list for real issues the run
-surfaced that no AC covers (don't drop them, don't turn them into ACs). Write the page in
-the language of the project/client.
+Don't fill in `assets/report-template.html` by hand. Write `.demo/<slug>/page.json` (title,
+summary, meta with `base → head`, ACs in their original wording, captured states with a note
+per side, footer, spec files; the format is documented at the top of
+`scripts/build-report.mjs`) and run:
 
-1. **Title** — `<ticket> — <feature name>`; subtitle = one-line summary + the AC summary
-   line (see `acceptance-criteria.md`); meta line = branch, base SHA → head SHA, date.
-2. **Demo** — the `Walkthrough` video first if it exists, then one card per AC test:
-   video (`<video controls muted playsinline preload="metadata">`) and its screenshots as a
-   captioned strip. Use the screenshot labels from the manifest as captions.
-3. **Before / After** — one row per captured state: before left, after right (stacked on
-   narrow screens), captioned with the state name and any note ("did not exist before").
-4. **Acceptance criteria** — one row per AC: number, original wording, status badge,
-   evidence (link/anchor to the demo card, test file:line, or the explanation/error).
+```bash
+node <skill-dir>/scripts/build-report.mjs .demo/<slug>
+```
 
-Media paths are relative (`media/…`, `before/…`, `after-shots/…`) so the same folder works
-opened locally and published.
+It takes the template's styles, puts the four sections in order (walkthrough first, one card
+per AC test, before/after pairs, AC table with statuses taken from the test results), checks
+that every referenced file exists, writes `index.html`, and prints the `{ as, path }` list to
+publish. Write `page.json` in the project's/client's language (`"lang": "nl"` gives Dutch
+labels). ACs without a browser test get `"status": "unproven"` or `"missing"` and a `note`
+with the evidence; issues the run surfaced outside the ACs go in `noticed`.
 
 ## Size
 

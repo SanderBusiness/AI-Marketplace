@@ -46,8 +46,9 @@ for (const top of report.suites ?? []) {
     for (const t of spec.tests ?? []) {
       if (/^capture /.test(spec.title)) continue;
       const result = t.results?.at(-1) ?? {};
-      const base = slug(spec.title);
       const ac = spec.title.match(/^(AC\d+[a-z]?)\b/i)?.[1]?.toUpperCase() ?? null;
+      // Short names (ac1.mp4, ac1-01.png) keep the publish call and the page small.
+      const base = ac ? ac.toLowerCase() : slug(spec.title);
       let video = null;
       const screenshots = [];
       let n = 0;
