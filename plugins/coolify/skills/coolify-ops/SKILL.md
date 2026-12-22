@@ -29,3 +29,7 @@ Read only the reference file(s) relevant to the task at hand:
   pipeline: the one-time server registry login, the workflow shape, creating the
   Coolify application via the API, and gotchas encountered doing this in practice. Load
   when asked to set up or migrate a deploy pipeline, not just operate an existing one.
+- **`references/preview-deployments.md`** — putting a branch or pull request online on a
+  demo/preview address with Coolify's Preview Deployments, also for prebuilt images:
+  setup, workflow, CORS, token permissions, and changing an env var without a rebuild.
+  Load when asked for a demo, dev, staging or preview environment.
