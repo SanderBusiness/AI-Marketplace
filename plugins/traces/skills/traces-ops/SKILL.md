@@ -11,12 +11,15 @@ live at `<TRACES_API_URL>/docs`.
 
 Read only the reference file(s) relevant to the task:
 
+- **`references/mcp.md`** — the read-only MCP tools (`mcp__traces__*`): which one to use, limits,
+  and how to connect them. Load first for any lookup when those tools are available.
 - **`references/credentials.md`** — which environment variables hold the API token and the
-  API URL, and the rules for handling them. Load first, and whenever a call fails with 401.
+  API URL, and the rules for handling them. Load before using the REST API, and whenever a call fails with 401.
   Never print, log, commit or paste the token.
 - **`references/querying.md`** — how to call the API with a small `curl` function and
   ready-made recipes: projects, overview, error groups and detail, requests and traces,
-  logs, NRQL (event types, attributes, supported syntax), dashboards. Load for any lookup.
+  logs, NRQL (event types, attributes, supported syntax), dashboards. Load for a lookup without
+  the MCP tools, for dashboards, and for NRQL syntax.
 - **`references/instrumentation.md`** — how to send data with OpenTelemetry (.NET, Java,
   Python, browser, servers), the environment variables, how to confirm data is arriving,
   and migrating from New Relic. Load when asked whether Traces is set up or when data is missing.
